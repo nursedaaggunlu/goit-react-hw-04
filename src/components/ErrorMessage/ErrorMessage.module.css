@@ -1,0 +1,10 @@
+.error {
+  text-align: center;
+  color: #fff;
+  background-color: #e53935;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 20px auto;
+  width: fit-content;
+  font-weight: 500;
+}
