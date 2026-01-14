@@ -1,7 +1,10 @@
 import Modal from "react-modal";
 import styles from "./ImageModal.module.css";
+import { useState } from "react";
 
 export default function ImageModal({ image, onClose }) {
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+
   if (!image) return null;
 
   const capitalizeFirstLetter = (text) => {
@@ -23,24 +26,27 @@ export default function ImageModal({ image, onClose }) {
         src={image.urls.regular}
         alt={image.alt_description || "Image"}
         className={styles.image}
+        onLoad={() => setIsImageLoaded(true)}
       />
 
-      <div className={styles.info}>
-        <p>
-          <strong>Author:</strong> {image.user.name}
-        </p>
-
-        {image.alt_description && (
+      {isImageLoaded && (
+        <div className={styles.info}>
           <p>
-            <strong>Description:</strong>{" "}
-            {capitalizeFirstLetter(image.alt_description)}
+            <strong>Author:</strong> {image.user.name}
           </p>
-        )}
 
-        <p>
-          <strong>Likes:</strong> ❤️ {image.likes}
-        </p>
-      </div>
+          {image.alt_description && (
+            <p>
+              <strong>Description:</strong>{" "}
+              {capitalizeFirstLetter(image.alt_description)}
+            </p>
+          )}
+
+          <p>
+            <strong>Likes:</strong> ❤️ {image.likes}
+          </p>
+        </div>
+      )}
     </Modal>
   );
 }
